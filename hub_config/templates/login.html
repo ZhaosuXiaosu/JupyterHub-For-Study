@@ -1,0 +1,58 @@
+{% extends "page.html" %}
+{% block login_widget %}{% endblock login_widget %}
+{% block main %}
+<div id="login-main" class="container">
+  <form action="{{ authenticator_login_url }}" method="post" role="form">
+    <div class="auth-form-header">
+      <h1>JupyterHub 登录</h1>
+    </div>
+    <div class="auth-form-body m-auto">
+      <p>管理员和普通用户使用同一个登录入口。</p>
+      {% if login_error %}
+        <p class="login_error">{{ login_error }}</p>
+      {% endif %}
+      <input type="hidden" name="_xsrf" value="{{ xsrf }}" />
+
+      <label for="username_input">用户名（不区分大小写）</label>
+      <input id="username_input"
+             type="text"
+             autocapitalize="off"
+             autocorrect="off"
+             autocomplete="username"
+             class="form-control"
+             name="username"
+             value="{{ username }}"
+             autofocus="autofocus" />
+
+      <label for="password_input">密码</label>
+      <input id="password_input"
+             type="password"
+             class="form-control"
+             autocomplete="current-password"
+             name="password" />
+
+      <input id="login_submit"
+             type="submit"
+             class="btn btn-jupyter form-control"
+             value="登录" />
+
+      <div class="registration-links" style="margin-top: 1.5rem">
+        <a class="btn btn-jupyter" href="{{ register_url }}">
+          注册普通用户
+        </a>
+        {% if not admin_exists %}
+          <a class="btn btn-jupyter" href="{{ admin_register_url }}">
+            首次管理员注册
+          </a>
+        {% endif %}
+      </div>
+      {% if not admin_exists %}
+        <p class="help-block" style="margin-top: 1rem">
+          系统尚未设置管理员。管理员注册入口仅在首次注册完成前显示。
+        </p>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock main %}
+
